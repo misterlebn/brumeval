@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Brumeval</title>
+<meta name="claude:search" content="Brumeval est un jeu d'aventure et de capture de créatures en 2,5D, jouable dans le navigateur. On explore une vallée en relief avec hautes herbes, lac, forêt et ruines, on affronte et on apprivoise quatorze créatures originales. Cycle jour et nuit, combats au bon timing, musique générée. RPG de collection de monstres.">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Grenze+Gotisch:wght@500;600&display=swap">
+<style>
+:root{--ink:#10241f;--bone:#f2efe2;--saf:#e9a93a;--gla:#9ff0e0;--pan:#10241fe8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#0c1b18;color:var(--bone);font:500 17px/1.4 "Alegreya Sans","Segoe UI",system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+[hidden]{display:none!important}
+canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+button,select,input{font:inherit;color:inherit}
+button{background:#1c3a33;border:0;border-radius:7px;padding:10px 16px;cursor:pointer;font-weight:700;min-height:44px}
+button:hover,button:focus-visible,button.sel{background:var(--saf);color:var(--ink);outline:none}
+button[disabled]{opacity:.38;pointer-events:none}
+h1,h2,h3,h4,p,ul{margin:0}svg{width:20px;height:20px;vertical-align:-4px;margin-right:4px}
+.bar{display:block;height:7px;background:#0007;border-radius:4px;overflow:hidden;margin:4px 0}.bar b{display:block;height:100%;border-radius:4px;transition:width .4s}
+.ty{font-style:normal;font-size:13px;font-weight:800;background:var(--c);color:#14211c;border-radius:4px;padding:1px 7px}
+small{font-size:14px;opacity:.85}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas><div id="fl"></div>
+<style>
+#fl{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}.flo{position:absolute;left:0;top:0;font-weight:800;font-size:28px;white-space:nowrap;text-shadow:0 2px 0 var(--ink),0 0 10px #000a}
+.flo.fort{font-size:50px;color:#ffd76b}.flo.dmg{font-size:39px}.flo.faible{font-size:28px;color:#c6d0cc}.flo.ft2{font-size:20px;color:#ffd76b}.flo.ft3{font-size:18px;color:#c6d0cc}.flo.ok{color:var(--gla)}.flo.per{color:var(--saf);font-size:33px}.flo.ex{font-size:52px;color:#ffd76b}
+#title{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,5vw,72px);background:radial-gradient(120% 95% at 0% 100%,#0c1b18f0 0,#0c1b18a6 42%,#0c1b1800 78%)}
+#title h1{font:600 clamp(84px,15vw,190px)/.8 "Grenze Gotisch",Georgia,serif;margin-left:-.03em;text-shadow:0 6px 40px #0008}
+#title p{max-width:35em;font-size:19px;margin:20px 0 22px}#title .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}#title button{font-size:20px;padding:12px 26px}#title .pri{background:var(--saf);color:var(--ink)}#title .pri:hover,#title .pri:focus-visible{background:var(--bone)}
+#load{width:min(420px,70vw);height:8px;border-radius:5px;background:#fff2;overflow:hidden}#load b{display:block;height:100%;width:0;background:var(--gla)}#err{color:#ffb4a4;max-width:46em;white-space:pre-wrap}
+</style>
+<section id="title"><h1>Brumeval</h1><p id="tag">Une vallée fermée par la brume, trois stèles éteintes et quatorze créatures cachées dans les hautes herbes. L'une d'elles t'attend.</p><div class="row" id="tbtn"><div id="load"><b></b></div><small id="lt">Les créatures se réveillent</small></div><p id="err" hidden></p></section>
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;z-index:4;transition:opacity .3s}.fight #hud,.cine #hud{opacity:0}
+#goal{position:absolute;left:18px;top:16px;max-width:min(400px,calc(100vw - 190px));background:var(--pan);border-radius:8px;padding:9px 15px;border-left:0;font-weight:700}#goal small{display:block;color:var(--saf);opacity:1;font-weight:700}
+#inv{position:absolute;left:20px;top:92px;display:flex;gap:14px;font-weight:800;font-size:19px;text-shadow:0 1px 4px #000}
+#mw{position:absolute;right:16px;top:14px;width:142px;text-align:center}#mini{width:142px;height:142px;display:block;border-radius:50%;box-shadow:0 0 0 4px var(--pan)}#clock{font-weight:800;text-shadow:0 1px 4px #000;margin-top:8px;display:block}
+#team{position:absolute;left:16px;bottom:16px;display:flex;gap:8px}.chip{display:flex;align-items:center;gap:8px;background:var(--pan);border-radius:9px;padding:4px 13px 4px 4px;width:166px}.chip img{width:50px;height:50px;object-fit:contain}.chip div{flex:1}.chip b,.chip small{display:block;line-height:1.15}.chip.ko{opacity:.5;filter:grayscale(1)}
+#prompt{position:absolute;left:0;top:0;background:var(--bone);color:var(--ink);font-weight:800;border-radius:7px;padding:5px 13px;white-space:nowrap}#prompt kbd{background:var(--ink);color:var(--bone);border-radius:4px;padding:1px 8px;margin-right:8px;font:inherit;font-size:14px}.touch #prompt kbd{display:none}
+#ban{position:absolute;left:50%;top:22%;transform:translateX(-50%);font:600 clamp(38px,6vw,68px)/1 "Grenze Gotisch",Georgia,serif;opacity:0;white-space:nowrap;text-shadow:0 3px 22px #000b}#ban.on{animation:ban 3s ease both}@keyframes ban{0%{opacity:0;letter-spacing:.12em}18%,72%{opacity:1;letter-spacing:.01em}100%{opacity:0}}
+#bmenuo{position:absolute;right:46px;top:192px;pointer-events:auto;padding:7px 16px;min-height:38px;background:var(--pan)}
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,14px);background:var(--pan);border-radius:8px;padding:10px 18px;font-weight:700;opacity:0;transition:.25s;z-index:12;pointer-events:none;width:max-content;max-width:88vw;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
+#stick,#ta{display:none}.touch #stick{display:block;position:absolute;left:22px;bottom:92px;width:128px;height:128px;border-radius:50%;background:#10241f77;box-shadow:inset 0 0 0 3px #f2efe255;pointer-events:auto;touch-action:none}#stick b{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:#f2efe2cc}.touch #ta{display:block;position:absolute;right:26px;bottom:104px;width:84px;height:84px;border-radius:50%;pointer-events:auto;background:#10241f99;font-size:16px;padding:0}#ta.lit{background:var(--saf);color:var(--ink)}
+@media(max-width:760px){.chip{width:56px;padding:3px}.chip div{display:none}#mw,#mini{width:104px}#mini{height:104px}#bmenuo{top:148px;right:24px}#goal{font-size:15px;max-width:calc(100vw - 150px)}#inv{top:102px}}
+</style>
+<div id="hud" hidden><div id="goal"><small>Objectif</small><span></span></div><div id="inv"></div><div id="mw"><canvas id="mini" width="284" height="284"></canvas><b id="clock"></b></div><button id="bmenuo">Menu</button><div id="team"></div><div id="prompt" hidden><kbd>Espace</kbd><span></span></div><div id="ban"></div><div id="stick"><b></b></div><button id="ta">Agir</button></div>
+<div id="toast" role="status"></div>
+<style>
+#dlg{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:min(880px,calc(100vw - 24px));z-index:10;display:flex;align-items:flex-end;gap:0;cursor:pointer}#dlgP{flex:none;width:148px;margin-right:-18px;z-index:1;filter:drop-shadow(0 4px 10px #0009)}#dlgP img{width:148px;display:block}
+#dlgB{flex:1;background:var(--pan);border-radius:12px;padding:16px 24px 18px 34px;min-height:118px;font-size:20px;position:relative}#dlgN{display:block;color:var(--saf);font-weight:800;font-size:17px;margin-bottom:3px}#dlgC{position:absolute;right:18px;bottom:8px;color:var(--gla);font-size:15px;transition:opacity .15s}
+#cho{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:11;background:var(--pan);border-radius:12px;padding:18px 22px;width:min(520px,calc(100vw - 24px));display:flex;flex-direction:column;gap:9px}#cho p{font-weight:700;font-size:19px;margin-bottom:4px}
+@media(max-width:620px){#dlgP{width:84px;margin-right:-10px}#dlgP img{width:84px}#dlgB{font-size:17px;padding:12px 16px 24px 22px}}
+</style>
+<div id="dlg" hidden><div id="dlgP"></div><div id="dlgB"><span id="dlgN"></span><span id="dlgT"></span><span id="dlgC">Suite</span></div></div><div id="cho" hidden></div>
+<style>
+#bat{position:fixed;inset:0;z-index:5;pointer-events:none}.plate{position:absolute;background:var(--pan);border-radius:10px;padding:10px 16px 11px;width:min(320px,44vw)}.plate .l1{display:flex;gap:8px;align-items:center}.plate .l1 b{font-size:20px;font-weight:800}.plate .l1 small{margin-left:auto;white-space:nowrap}.plate .l2{display:flex;justify-content:space-between;align-items:center}.plate>.bar:first-of-type{height:10px}.stt{color:#ffc37a}
+#pE{right:22px;top:20px}#pA{left:22px;bottom:22px}.el{display:flex;gap:4px}.el i{width:13px;height:13px;border-radius:50%;background:#0008;box-shadow:inset 0 0 0 1.5px #f2efe255}.el i.on{background:var(--gla);box-shadow:0 0 8px #9ff0e088}#pips{position:absolute;right:26px;top:122px;display:flex;gap:6px}#pips i{width:14px;height:14px;border-radius:50%;background:var(--saf);box-shadow:0 0 0 3px var(--pan)}#pips i.ko{background:#46534e}
+#blog{position:absolute;left:calc((100vw - 330px)/2);top:24px;transform:translateX(-50%);background:var(--pan);padding:9px 20px;border-radius:8px;font-weight:700;font-size:19px;opacity:0;transition:opacity .2s;width:max-content;max-width:min(560px,calc(100vw - 390px));text-align:center}#blog.on{opacity:1}
+#bmenu{position:absolute;right:22px;bottom:22px;pointer-events:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:min(380px,48vw)}#bmenu button{background:var(--pan);text-align:left;padding:11px 16px;font-size:18px}#bmenu button:hover,#bmenu button:focus-visible{background:var(--saf)}#bmenu .pri{grid-column:1/-1;font-size:22px;background:#c98a1e;color:#fff}#bmenu h4{grid-column:1/-1;font-size:18px;text-shadow:0 1px 5px #000}#bmenu.big{width:min(500px,56vw)}.mvs{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mvs button{box-shadow:inset 0 -5px 0 var(--c);display:grid;grid-template-columns:1fr auto;gap:0 8px;padding-bottom:14px!important}.mvs button b{grid-column:1/-1}.mvs i{font-style:normal;font-size:14px;color:var(--gla)}.mvs button:hover i,.mvs button:focus-visible i{color:var(--ink)}#bmenu .ret{grid-column:1/-1;text-align:center;padding:6px;min-height:38px}.tm{display:flex;align-items:center;gap:8px;padding:4px 10px!important}.tm img{width:52px;height:52px;object-fit:contain}.tm small{display:block}
+#qte{position:absolute;left:0;top:0;--c:#fff}#qte i,#qte u{position:absolute;left:0;top:0;width:96px;height:96px;border-radius:50%;transform:translate(-50%,-50%)}#qte u{box-shadow:inset 0 0 0 5px var(--bone),0 0 0 3px #10241faa}#qte i{box-shadow:inset 0 0 0 4px var(--c),0 0 14px var(--c)}#qte.go u{box-shadow:inset 0 0 0 9px var(--saf),0 0 26px var(--saf)}#qte p{position:absolute;top:64px;transform:translateX(-50%);font-weight:800;font-size:19px;text-shadow:0 1px 6px #000;white-space:nowrap}
+#accw{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}#acc{width:min(380px,74vmin);height:min(380px,74vmin);display:block}
+@media(max-width:760px){.plate{width:47vw;padding:7px 10px}.plate .l1 b{font-size:16px}.plate .ty{display:none}#pE{right:8px;top:8px}#pA{left:8px;top:8px;bottom:auto}#pips{top:92px;right:14px}#blog{left:50%;top:118px;max-width:92vw;font-size:16px}#bmenu,#bmenu.big{left:8px;right:8px;bottom:10px;width:auto}#bmenu button{font-size:16px;padding:9px 12px}}
+</style>
+<div id="bat" hidden><div class="plate" id="pE"></div><div id="pips"></div><div class="plate" id="pA"></div><div id="blog"></div><div id="qte" hidden><u></u><i></i><p></p></div><div id="accw" hidden><canvas id="acc" width="560" height="560"></canvas></div><div id="bmenu" hidden></div></div>
+<style>
+#menu{position:fixed;inset:0;z-index:15;background:#0c1b18f4;display:flex;flex-direction:column}#mtabs{display:flex;gap:6px;padding:16px clamp(14px,4vw,48px) 0;flex-wrap:wrap}#mtabs button{background:none;font-size:20px;border-radius:7px 7px 0 0}#mtabs button.on{background:#1c3a33;color:var(--saf)}#mclose{margin-left:auto;background:#1c3a33!important;border-radius:7px!important}
+#mbody{flex:1;overflow:auto;background:#1c3a33;padding:22px clamp(14px,4vw,48px) 40px;touch-action:pan-y}#mbody h3{margin:4px 0 12px;font-size:19px}#mbody button{background:#10241f}#mbody button:hover,#mbody button.sel,#mbody button:focus-visible{background:var(--saf);color:var(--ink)}.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:9px;margin-bottom:22px}.card{display:flex;gap:10px;align-items:center;text-align:left;padding:8px 14px 8px 8px}.card img{width:82px;height:82px;object-fit:contain}.card div{flex:1}.card small{display:block}
+.fiche .big{width:min(270px,60vw);display:block;margin:-14px 0 -6px}.fiche h2{font:600 46px/1 "Grenze Gotisch",Georgia,serif;display:inline-block;margin-right:10px}.fiche p{margin:8px 0 12px}.fiche ul{list-style:none;padding:0}.fiche li{padding:7px 0;border-top:1px solid #f2efe222}.fiche li span{float:right;opacity:.8}.fiche li small{display:block}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.dx{background:#10241f;border-radius:9px;padding:10px 14px 14px}.dx img{width:112px;height:112px;object-fit:contain;display:block;margin:auto}.dx b{font-size:19px;margin-right:7px}.dx small{display:block;margin-top:4px}.dx.nv img{filter:brightness(0) invert(.27)}.dx.vu img{filter:grayscale(.75) brightness(.55)}
+#bigmap{width:min(760px,100%,74vh);height:auto;display:block;margin:auto;border-radius:10px}.opts{display:grid;gap:4px;margin-bottom:24px}.opts label{display:flex;align-items:center;gap:12px;min-height:44px}.opts input{width:22px;height:22px;accent-color:var(--saf)}select{background:#10241f;border:0;border-radius:7px;padding:9px 14px;font-size:16px}.keys p{padding:4px 0}kbd{background:#10241f;border-radius:5px;padding:2px 9px;font:inherit;font-weight:700}
+#fin{position:fixed;inset:0;z-index:14;display:grid;place-content:center;text-align:center;pointer-events:none;animation:ban 6.5s ease both}#fin h2{font:600 clamp(60px,11vw,140px)/.9 "Grenze Gotisch",Georgia,serif;text-shadow:0 4px 40px #000a}#fin p{font-size:21px;margin-top:12px;text-shadow:0 1px 8px #000}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#ban.on,#fin{animation-duration:3s}}
+</style>
+<div id="menu" hidden><div id="mtabs"><button data-t="equipe">Équipe</button><button data-t="journal">Journal</button><button data-t="carte">Carte</button><button data-t="options">Options</button><button id="mclose">Fermer</button></div><div id="mbody"></div></div>
+<div id="fin" hidden><h2>Brumeval</h2><p>La brume s'est levée. Merci d'avoir joué.</p></div>
+<!--SCRIPTS-->
+</body>
+</html>
