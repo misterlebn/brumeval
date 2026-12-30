@@ -1,8 +1,26 @@
-# Brumeval
+# Brumeval : Le Chant des Échos
 
-Jeu d'aventure et de capture en 2,5D sur navigateur (WebGL 2), dans un univers original : 14 créatures, 3 gardiens, une vallée à explorer de jour comme de nuit.
+Jeu d'aventure, d'exploration et de capture en 2,5D sur navigateur (WebGL 2), dans un univers entièrement original : créatures, personnages, contrées, histoire, décors et musiques ont été créés pour ce jeu.
 
-Jouer : ouvrir `index.html` dans un navigateur récent. Un seul fichier, aucune installation.
+**Jouer : https://misterlebn.github.io/brumeval/** (ordinateur ou téléphone, aucune installation)
 
-- Commandes : ZQSD ou flèches, Maj (courir), C (sans bruit), Espace (parler), A et E (tourner la vue), Tab (menu). Jouable au doigt.
-- `src/` : code du jeu. `bake/` : fabrication des images. `build.py` : assemble `index.html`.
+## L'histoire
+À Brumeval, chaque Écho est né d'un son. Une nuit, un groupe qui ne parle qu'en chuchotant, la Sourdine, vole la voix des cinq Souverains, et le ciel se fêle. Tu te réveilles près d'une fontaine, un grelot dans la main.
+
+## Ce qu'on y trouve (V01.00)
+- 93 Échos, 13 types, évolutions par niveau, par éclat ou par lien, talents, objets à tenir, attaques signatures
+- 6 contrées : Vallée de Clairval, Bois des Sporées, Côte des Salines, Canyon d'Ambre, Monts de Verre, Toit des Brumes
+- 12 Gardiens et leurs médaillons, une Guilde, une rivale ou un rival, 5 Souverains à apaiser, des grottes à énigmes, une suite après la fin
+- Une cinquantaine de missions, 10 quêtes à choix, 36 pages de carnet à retrouver
+- Une Nichée pour les œufs, une maison à aménager, un champ, un atelier, une tour de combats
+- Cycle jour et nuit, météo, montures, films passables, partie aléatoire, trois emplacements de sauvegarde
+
+## Commandes
+ZQSD ou flèches (marcher), Maj (courir), C (sans bruit), Espace (agir), X (rouler), F (lancer un grelot), B (lancer une baie), V (monture), A et E (tourner la vue), Tab (menu). Au téléphone : moitié gauche pour marcher, boutons à droite.
+
+La partie est gardée dans le navigateur.
+
+## Dossiers
+- `index.html` : le jeu ; `combat/` et `film/` : images chargées à la demande
+- `src/` : le code ; `build.py` : assemble `index.html`
+- `bake/` : les outils qui fabriquent les images (rendu 3D maison en C, réduit en pixels)

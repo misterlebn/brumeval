@@ -1,4 +1,6 @@
-import re
-b='/home/claude/bv/src/';t=open(b+'index.tpl.html',encoding='utf8').read()
-s=''.join('<script>\n'+open(b+f+'.js',encoding='utf8').read()+'</script>\n' for f in('assets','engine','world','data','audio','game','battle','main'))
-open('/home/claude/bv/index.html','w',encoding='utf8').write(t.replace('<!--SCRIPTS-->',s));print(len(t+s)/1e6,'Mo')
+import os
+R=os.path.dirname(os.path.abspath(__file__))+'/'
+b=R+'src/';t=open(b+'index.tpl.html',encoding='utf8').read()
+L='assets sprites2 icones oeufdata matieres sheets fxdata ombres engine dex regions world data story audio game battle legende main cine aventure sons tactique anims souverains quetes maison village defis guilde joueur interieurs animdata combat dresdata dresseurs volumes peuple arrivees camera opening menu donjons apparitions steles niveaux herondine guides sourdine liaison evoluer parties hasard herbes marche simple tactile pension sac musiques pas beaute fluide'.split()
+s=''.join('<script>\n'+open(b+f+'.js',encoding='utf8').read()+'</script>\n' for f in L)
+open(R+'index.html','w',encoding='utf8').write(t.replace('<!--SCRIPTS-->',s));print(len(t+s)/1e6,'Mo')

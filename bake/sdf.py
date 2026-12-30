@@ -1,7 +1,7 @@
 import subprocess, numpy as np, math, os
 from PIL import Image
 def hexc(h):
-    h=h.lstrip('#');return tuple((int(h[i:i+2],16)/255)**1.0 for i in (0,2,4))
+    h=h.lstrip('#');h=h if len(h)==6 else ''.join(c*2 for c in h);return tuple((int(h[i:i+2],16)/255)**1.0 for i in (0,2,4))
 class M:
     def __init__(s): s.p=[]
     def _add(s,t,paint,c,sz,rot,k,col,em,fur,fs,fst,b=(0,0,0),r2=0):

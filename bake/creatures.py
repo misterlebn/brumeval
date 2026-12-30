@@ -1,7 +1,9 @@
 from sdf import *
+import outils
 import sys, math
 S_=math.sin;TAU=math.tau
 def gait(ph,amp=.09,lift=.05):
+    if outils.REPOS[0]: return ((0,0),)*4
     # 4 pattes, trot en diagonale : (dz,dy) avant-droit, avant-gauche, arriere-droit, arriere-gauche
     def leg(o): a=(ph+o)*TAU;return (amp*S_(a),lift*max(0,math.cos(a)))
     return leg(0),leg(.5),leg(.5),leg(0)
