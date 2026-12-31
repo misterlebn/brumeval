@@ -22,7 +22,7 @@
 @media(prefers-reduced-motion:reduce){#tap{animation:none}#sv>i,.tmenu>button{transition:none}}
 </style>`);
 const tl=$('#title'),col=$('#tcol'),tap=document.createElement('button');tap.id='tap';tap.type='button';tap.textContent=matchMedia('(pointer:coarse)').matches?'Touche l\'écran':'Appuie sur une touche';col.append(tap);const aide=document.createElement('p');aide.id='aide';aide.setAttribute('role','status');col.append(aide);
-const AID={bc:'Reprendre là où tu t\'es arrêté.',bn:'Tout recommencer, depuis la fontaine.',bo:'Son, voix, qualité d\'image, difficulté.',bk:'Toutes les touches du jeu.',bci:'Revoir l’ouverture, le prologue, les arrivées et la fin.'};
+const AID={bc:'Reprendre là où tu t\'es arrêté.',bn:'Tout recommencer, depuis la fontaine.',bo:'Son, voix, qualité d\'image, difficulté.',bk:'Toutes les touches du jeu.',bci:'Revoir l’ouverture, le prologue, les arrivées et la fin.',bjx:'Ouvrir la page de tous les jeux, dans un nouvel onglet.'};
 const PHR={clairval:'clairval',marais:'marais',cote:'cote',volcan:'volcan',gel:'gel',temple:'temple'},ph=k=>`style="--ph:url(film/${k}.webp)"`;
 carteSv=function(){return''};
 let SVM=null,inact=0;const presse=v=>{tl.classList.toggle('press',v);if(!v){const b=$('#tbtn button');b&&b.focus({preventScroll:true})}inact=0};
