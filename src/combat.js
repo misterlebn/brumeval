@@ -20,7 +20,7 @@ function cbImg(L,i){if(L.F[i])return L.F[i];const S=CBS;if(!cbC){cbC=document.cr
 function cbTex(f){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,CBS,CBS,0,gl.RGBA,gl.UNSIGNED_BYTE,null);for(const[z,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,f],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,z,v);return t}
 const CBN=()=>G.opt.anime!==false;
 /* l'animation prete pour ce combattant, ou null : on garde alors la petite planche fixe */
-function cbDe(a,d){if(!CBN()||!a||!a.c)return null;const L=cbLit(a.c.sp,a.c.sh,d);if(!L||L.ok<1)return null;L.vu=G.t;return L}
+function cbDe(a,d){if(!CBN()||!a||!a.c)return null;const L=cbLit(skn(a.c),a.c.sh,d);if(!L||L.ok<1)return null;L.vu=G.t;return L}
 const hautB=a=>{const L=cbDe(a,a===BT.A?1:0);return L?L.h*CBP*(SP[a.c.sp].cbk||1)/1.15*1.05:needS(a.c.sp).H};
 /* la texture d'un acteur : une par emplacement (combat) ou par espece (films, legendaires, Souverains) */
 function cbAff(id,L,i,o){let T=ASSETS[id];if(!T)T=ASSETS[id]={ext:CBS*CBP/2,cy:CBS*CBP/2*(1-4/CBS),pitch:0,f:1,v:1,k:'c',S:CBS,q:1,H:1,ta:cbTex(gl.NEAREST),tn:cbTex(gl.LINEAR),cle:''};
@@ -37,4 +37,4 @@ function cbEnt(k,x,z,dir,an,o={}){if(!CBN())return false;const m=/^(p\d+)(s?)$/.
 const cbPre=L=>{if(CBN())for(const k of L){const m=/^(p\d+)(s?)$/.exec(k);m&&cbLit(m[1],!!m[2],0)}};
 const film0=film;film=function(L,o={}){cbPre(o.pre||[]);return film0(L,o)};
 /* precharge l'equipe et les adversaires pendant la transition */
-function cbPrep(foes){if(!CBN())return;for(const c of foes)cbLit(c.sp,c.sh,0);for(const c of G.team)if(c.hp>0)cbLit(c.sp,c.sh,1)}
+function cbPrep(foes){if(!CBN())return;for(const c of foes)cbLit(skn(c),c.sh,0);for(const c of G.team)if(c.hp>0)cbLit(skn(c),c.sh,1)}
