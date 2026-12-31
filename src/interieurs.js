@@ -1,7 +1,7 @@
 /* ================= V00.09 : entrer dans les maisons ================= */
 const IX=400,IZ=400,IY=1;                 /* les pieces sont construites loin de la carte */
 /* ---- geometrie : memes sommets et memes materiaux que les batiments ---- */
-function atelierI(){const V=[],Q=(a,b,c,d,n,u,v,t,s=1)=>{for(const[p,x,y]of[[a,0,v],[b,u,v],[c,u,0],[a,0,v],[c,u,0],[d,0,0]])V.push(...p,...n,x,y,t,s)};
+function atelierI(){const V=[],Q=(a,b,c,d,n,u,v,t,s=1)=>{for(const[p,x,y]of[[a,0,v],[b,u,v],[c,u,0],[a,0,v],[c,u,0],[d,0,0]])V.push(...p,...n,x,y,t+.01,s)};
  /* boite posee en (x,y,z), demi-cotes hx hz, hauteur h ; av : materiau de face, etale une seule fois tous les « pas » metres ; ht : dessus */
  const B=(x,y,z,hx,hz,h,t,o={})=>{x+=IX;z+=IZ;y+=IY;const s=o.s||2.2,k=o.sh||1,a=x-hx,b=x+hx,c=z-hz,d=z+hz,e=y+h,f=o.av===undefined?t:o.av,n=o.pas?Math.max(1,Math.round(hx*2/o.pas)):hx*2/s,m=o.pas?1:h/s;Q([a,y,d],[b,y,d],[b,e,d],[a,e,d],[0,0,1],n,m,f,k);Q([b,y,d],[b,y,c],[b,e,c],[b,e,d],[1,0,0],hz*2/s,h/s,t,k*.9);Q([a,y,c],[a,y,d],[a,e,d],[a,e,c],[-1,0,0],hz*2/s,h/s,t,k*.9);Q([a,e,d],[b,e,d],[b,e,c],[a,e,c],[0,1,0],o.ht===undefined?hx*2/s:1,o.ht===undefined?hz*2/s:1,o.ht===undefined?t:o.ht,k)};
  const sol=(x,z,hx,hz,t,y=.02,o={})=>{x+=IX;z+=IZ;y+=IY;const s=o.s||0;Q([x-hx,y,z+hz],[x+hx,y,z+hz],[x+hx,y,z-hz],[x-hx,y,z-hz],[0,1,0],s?hx*2/s:1,s?hz*2/s:1,t,o.sh||1)};

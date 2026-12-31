@@ -4,7 +4,7 @@ DEPD.portrait&&(DRF.maman=MAMAN_);
 /* ---- mobilier ---- */
 Object.assign(MEU,{
  /* lit en long, tete a gauche : l'oreiller, le matelas, la couverture */
- litx:(A,O,x,z)=>{A.B(x,0,z,1.35,.74,.42,3,{ht:12,s:1.4});A.B(x-1.42,0,z,.08,.82,1.2,3,{s:1.4});A.B(x+1.42,0,z,.08,.82,.66,3,{s:1.4});A.B(x-.98,.42,z,.3,.52,.13,1,{s:1.2,sh:1.25});A.B(x+.45,.42,z+.02,.9,.7,.34,1,{ht:12,s:1.4,sh:1.1});O(x,z,1.5,.8)},
+ litx:(A,O,x,z)=>{A.B(x,0,z,1.35,.74,.42,3,{ht:12,s:1.4});A.B(x-1.42,0,z,.08,.82,1.2,3,{s:1.4});A.B(x+1.42,0,z,.08,.82,.66,3,{s:1.4});{const X=x-1+IX,Y=.55+IY,Z=z+IZ,h=.3,l=.56;A.B(x-1,.42,z,h,l,.12,12,{s:5});A.Q([X+h,Y+.005,Z+l],[X+h,Y+.005,Z-l],[X-h,Y+.005,Z-l],[X-h,Y+.005,Z+l],[0,1,0],1,.2,12,1.15)}A.B(x+.45,.42,z+.04,.9,.7,.38,8,{ht:12,s:7});O(x,z,1.5,.8)},
  /* tremie de l'escalier, vue d'en haut : les marches s'enfoncent dans le noir, garde-corps sur trois cotes */
  tremie:(A,O,x,z)=>{for(let i=0;i<7;i++)A.sol(x-1.2+i*.4,z,.2,.62,6,.022+i*.0005,{s:1.6,sh:[.95,.72,.52,.36,.23,.13,.05][i]});for(let i=0;i<7;i++)A.B(x-1.4+i*.4,.02,z,.025,.62,.03,3,{s:1,sh:.9-i*.11});for(const b of[-.72,.72]){A.B(x+.05,.78,z+b,1.42,.05,.09,3,{s:1.2});for(let i=0;i<6;i++)A.B(x-1.3+i*.54,0,z+b,.04,.04,.8,3,{s:1})}A.B(x+1.46,.78,z,.05,.76,.09,3,{s:1.2});A.B(x+1.46,0,z,.05,.05,.95,3,{s:1});O(x+.25,z,1.2,.72);O(x,z-.72,1.42,.08);O(x,z+.72,1.42,.08)},
  /* escalier qui monte vers la droite, contre le mur du fond */
@@ -40,7 +40,7 @@ async function maman_(S){const f=G.f,g=GU();
 /* ---- le reveil ---- */
 /* le heros couche : son image de dos, tournee d'un quart de tour. Refaite si le personnage change */
 let COU=0,CCH='';function couche(){const k=PF[ge()].k;if(CCH===k)return;CCH=k;const im=new Image();im.onload=()=>{const S=im.width/4,c=document.createElement('canvas'),x=c.getContext('2d');c.width=c.height=S;x.imageSmoothingEnabled=false;x.translate(S/2,S/2);x.rotate(-Math.PI/2);x.drawImage(im,0,3*S,S,S,-S/2,-S/2,S,S);const d=x.getImageData(0,0,S,S).data;let b=0;for(let y=0;y<S;y++)for(let q=0;q<S;q++)if(d[(y*S+q)*4+3]>127)b=y;const h=ASSETS[k],e=h.ext;ASSETS.herocou={lazy:1,ext:e,cy:e*(1-2*(S-b-1)/S),pitch:0,f:1,v:1,k:'h',S,q:1,H:.7,src:c.toDataURL()};needS('herocou')};im.src=SRC[k]}
-const drawEntE=drawEnt;drawEnt=function(k,x,z,d,an,o={}){if(COU&&!CI.on&&WORLD.int==='chambre'&&(k==='hero'||k==='herorun'))return drawEntE('herocou',IX+LITX[0]-.42,IZ+LITX[1]-.05,0,0,{s:.98,up:.42,still:1,sq:1+.02*Math.sin(G.t*1.7)});return drawEntE(k,x,z,d,an,o)};
+const drawEntE=drawEnt;drawEnt=function(k,x,z,d,an,o={}){if(COU&&!CI.on&&WORLD.int==='chambre'&&(k==='hero'||k==='herorun'))return drawEntE('herocou',IX+LITX[0]-.42,IZ+LITX[1]-.05,0,0,{s:.98,up:.36,still:1,sq:1+.02*Math.sin(G.t*1.7)});return drawEntE(k,x,z,d,an,o)};
 document.body.insertAdjacentHTML('beforeend','<button id="sautD" hidden>Passer</button>');document.head.insertAdjacentHTML('beforeend','<style>body.revd #cine{z-index:9}#sautD{position:fixed;right:22px;top:20px;z-index:21;background:rgba(6,14,18,.55);color:#f4efdc;border:1px solid rgba(244,239,220,.45);border-radius:8px;font:inherit;font-size:16px;padding:9px 16px;min-height:44px}#sautD[hidden]{display:none}</style>');
 let REV=null;const sauteD=()=>{if(REV&&!REV.s){REV.s=1;AU.s('ui');REV.go()}};$('#sautD').onclick=e=>{e.stopPropagation();sauteD()};$('#sautD').addEventListener('pointerdown',e=>e.stopPropagation());
 addEventListener('keydown',e=>{if(REV&&e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();sauteD()}},true);

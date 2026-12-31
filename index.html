@@ -55,7 +55,7 @@ small{font-size:14px;opacity:.85}
 
 .l2 small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.cat b{overflow-wrap:anywhere}
 </style>
-<section id="title"><div id="tcol"><h1><span class="or">Brumeval</span><span class="pk">Le Chant des Échos</span></h1><p id="tag">Quelqu'un vole la voix des Souverains, et le ciel se fêle. Prends ton grelot, et va leur répondre.</p><div id="tbtn"><div id="load"><b></b></div><small id="lt">Les Échos se réveillent</small></div><div id="tpan" hidden></div><p id="err" hidden></p></div><footer>Un jeu de Mister BN, V01.01</footer></section><div id="noir"></div><div id="cine" hidden><div id="gen" hidden></div><div id="logo"><span class="or">Brumeval</span><span class="pk">Le Chant des Échos</span></div><p id="cap" role="status"></p><button id="skip">Passer</button></div>
+<section id="title"><div id="tcol"><h1><span class="or">Brumeval</span><span class="pk">Le Chant des Échos</span></h1><p id="tag">Quelqu'un vole la voix des Souverains, et le ciel se fêle. Prends ton grelot, et va leur répondre.</p><div id="tbtn"><div id="load"><b></b></div><small id="lt">Les Échos se réveillent</small></div><div id="tpan" hidden></div><p id="err" hidden></p></div><footer>Un jeu de Mister BN, V00.29</footer></section><div id="noir"></div><div id="cine" hidden><div id="gen" hidden></div><div id="logo"><span class="or">Brumeval</span><span class="pk">Le Chant des Échos</span></div><p id="cap" role="status"></p><button id="skip">Passer</button></div>
 <style>
 #hud{position:fixed;inset:0;pointer-events:none;z-index:4;transition:opacity .3s}.fight #hud,.cine #hud{opacity:0}
 #goal{position:absolute;left:18px;top:16px;max-width:min(400px,calc(100vw - 190px));background:var(--pan);border-radius:8px;padding:9px 15px;border-left:0;font-weight:700}#goal small{display:block;color:var(--saf);opacity:1;font-weight:700}
@@ -3068,7 +3068,7 @@ const tickJ=tickL;tickL=function(dt){tickJ(dt);if(G.sansNom&&G.mode==='world'&&!
 /* ================= V00.09 : entrer dans les maisons ================= */
 const IX=400,IZ=400,IY=1;                 /* les pieces sont construites loin de la carte */
 /* ---- geometrie : memes sommets et memes materiaux que les batiments ---- */
-function atelierI(){const V=[],Q=(a,b,c,d,n,u,v,t,s=1)=>{for(const[p,x,y]of[[a,0,v],[b,u,v],[c,u,0],[a,0,v],[c,u,0],[d,0,0]])V.push(...p,...n,x,y,t,s)};
+function atelierI(){const V=[],Q=(a,b,c,d,n,u,v,t,s=1)=>{for(const[p,x,y]of[[a,0,v],[b,u,v],[c,u,0],[a,0,v],[c,u,0],[d,0,0]])V.push(...p,...n,x,y,t+.01,s)};
  /* boite posee en (x,y,z), demi-cotes hx hz, hauteur h ; av : materiau de face, etale une seule fois tous les « pas » metres ; ht : dessus */
  const B=(x,y,z,hx,hz,h,t,o={})=>{x+=IX;z+=IZ;y+=IY;const s=o.s||2.2,k=o.sh||1,a=x-hx,b=x+hx,c=z-hz,d=z+hz,e=y+h,f=o.av===undefined?t:o.av,n=o.pas?Math.max(1,Math.round(hx*2/o.pas)):hx*2/s,m=o.pas?1:h/s;Q([a,y,d],[b,y,d],[b,e,d],[a,e,d],[0,0,1],n,m,f,k);Q([b,y,d],[b,y,c],[b,e,c],[b,e,d],[1,0,0],hz*2/s,h/s,t,k*.9);Q([a,y,c],[a,y,d],[a,e,d],[a,e,c],[-1,0,0],hz*2/s,h/s,t,k*.9);Q([a,e,d],[b,e,d],[b,e,c],[a,e,c],[0,1,0],o.ht===undefined?hx*2/s:1,o.ht===undefined?hz*2/s:1,o.ht===undefined?t:o.ht,k)};
  const sol=(x,z,hx,hz,t,y=.02,o={})=>{x+=IX;z+=IZ;y+=IY;const s=o.s||0;Q([x-hx,y,z+hz],[x+hx,y,z+hz],[x+hx,y,z-hz],[x-hx,y,z-hz],[0,1,0],s?hx*2/s:1,s?hz*2/s:1,t,o.sh||1)};
@@ -3811,7 +3811,7 @@ OP.dessine=t=>{const r=Math.min(devicePixelRatio||1,1.5,Math.sqrt(2.1e6/(innerWi
  if(i>0&&i<=7&&q<.26){const e=q/.26,k=H*.2;x.save();x.beginPath();x.moveTo(mix(0,W+k*2,ez(e))+k-k*2,0);x.lineTo(W*3,0);x.lineTo(W*3,H);x.lineTo(mix(0,W+k*2,ez(e))-k-k*2+k*0,H);x.closePath();x.fillStyle=i===1?'#fff':REGO[Math.min(i-1,5)][4];x.fill();x.restore()}break}};
 OP.pas=dt=>{OP.t+=Math.min(dt,.1);if(OP.t>=FIN)return OP.fin(true);musique();OP.dessine(OP.t);bar.firstChild.style.opacity=AU.ctx&&AU.ctx.state==='running'||!G.opt.son?0:1};
 OP.fin=v=>{if(!OP.on)return;OP.on=0;cv.hidden=bar.hidden=true;if(AU.ctx&&AU.mu){try{const g=AU.mu.gain,c=AU.ctx,v0=g.value;g.cancelScheduledValues(c.currentTime);g.setValueAtTime(v0,c.currentTime);g.linearRampToValueAtTime(.0001,c.currentTime+.3);g.linearRampToValueAtTime(v0,c.currentTime+.9)}catch(e){}}const r=OP.res;OP.res=null;r&&r(v)};
-OP.joue=async()=>{if(OP.on)return false;if(!await OP.charge())return false;OP.on=1;OP.t=0;OP.dec=undefined;OP.pm=0;AU.joue&&AU.joue(null);cv.hidden=bar.hidden=false;bar.querySelector('button').focus({preventScroll:true});return new Promise(r=>OP.res=r)};
+OP.joue=async()=>{if(OP.on)return false;const t0=G.mode==='title';if(!await OP.charge())return false;/* une partie lancee pendant le chargement ne doit pas etre interrompue */if(OP.on||t0&&G.mode!=='title')return false;OP.on=1;OP.t=0;OP.dec=undefined;OP.pm=0;AU.joue&&AU.joue(null);cv.hidden=bar.hidden=false;bar.querySelector('button').focus({preventScroll:true});return new Promise(r=>OP.res=r)};
 const son=()=>{AU.init();if(AU.ctx&&AU.ctx.state==='suspended')AU.ctx.resume()};
 bar.querySelector('button').onclick=()=>{son();OP.fin(false)};
 cv.addEventListener('pointerdown',()=>{const p=AU.ctx&&AU.ctx.state==='running';son();if(OP.t>35.5*M+1.6&&p||!G.opt.son&&OP.t>35.5*M)OP.fin(true)});
@@ -3863,7 +3863,7 @@ tl.addEventListener('pointerup',e=>{if(go())e.preventDefault()});tap.onclick=()=
 addEventListener('keydown',e=>{inact=0;if(OP.on||G.mode!=='title'||tl.hidden||!tl.classList.contains('press')||!SVM&&!$('#bn'))return;if(e.ctrlKey||e.altKey||e.metaKey||/^F\d|Tab|Shift|Control|Alt|Meta/.test(e.code)&&!/^Key/.test(e.code))return;e.preventDefault();e.stopImmediatePropagation();go()},true);
 for(const v of['pointerdown','pointermove','wheel','touchstart'])addEventListener(v,()=>inact=0,{passive:true});
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;let prem=!/shot/.test(location.hash)&&!calme;
-OP.titre=async()=>{if(OP.on||G.mode!=='title')return;inact=0;const h=tl.hidden;tl.hidden=true;const ok=await OP.joue();tl.hidden=h;G.t=0;ttI=0;inact=0;if(G.mode==='title'){if(AU.ctx)AU.joue('titre');presse(!(ok&&!0)?true:false)}};
+OP.titre=async()=>{if(OP.on||G.mode!=='title')return;inact=0;const h=tl.hidden;tl.hidden=true;const ok=await OP.joue();if(G.mode!=='title')return;tl.hidden=h;G.t=0;ttI=0;inact=0;if(G.mode==='title'){if(AU.ctx)AU.joue('titre');presse(!(ok&&!0)?true:false)}};
 const tickMn=tick;tick=function(dt){tickMn(dt);if(OP.on||G.mode!=='title'||!document.body.classList.contains('pret')||tl.hidden)return;if(prem){prem=false;let v=0;try{v=localStorage.getItem('brumeval2_op');localStorage.setItem('brumeval2_op','1')}catch(e){}if(!v){OP.titre();return}}inact+=dt*(window.OP_VITE||1);if(inact>40&&$('#tpan').hidden&&!calme&&document.visibilityState==='visible'&&(!/shot/.test(location.hash)||window.OP_TEST))OP.titre()}}
 </script>
 <script>
@@ -4916,7 +4916,7 @@ DEPD.portrait&&(DRF.maman=MAMAN_);
 /* ---- mobilier ---- */
 Object.assign(MEU,{
  /* lit en long, tete a gauche : l'oreiller, le matelas, la couverture */
- litx:(A,O,x,z)=>{A.B(x,0,z,1.35,.74,.42,3,{ht:12,s:1.4});A.B(x-1.42,0,z,.08,.82,1.2,3,{s:1.4});A.B(x+1.42,0,z,.08,.82,.66,3,{s:1.4});A.B(x-.98,.42,z,.3,.52,.13,1,{s:1.2,sh:1.25});A.B(x+.45,.42,z+.02,.9,.7,.34,1,{ht:12,s:1.4,sh:1.1});O(x,z,1.5,.8)},
+ litx:(A,O,x,z)=>{A.B(x,0,z,1.35,.74,.42,3,{ht:12,s:1.4});A.B(x-1.42,0,z,.08,.82,1.2,3,{s:1.4});A.B(x+1.42,0,z,.08,.82,.66,3,{s:1.4});{const X=x-1+IX,Y=.55+IY,Z=z+IZ,h=.3,l=.56;A.B(x-1,.42,z,h,l,.12,12,{s:5});A.Q([X+h,Y+.005,Z+l],[X+h,Y+.005,Z-l],[X-h,Y+.005,Z-l],[X-h,Y+.005,Z+l],[0,1,0],1,.2,12,1.15)}A.B(x+.45,.42,z+.04,.9,.7,.38,8,{ht:12,s:7});O(x,z,1.5,.8)},
  /* tremie de l'escalier, vue d'en haut : les marches s'enfoncent dans le noir, garde-corps sur trois cotes */
  tremie:(A,O,x,z)=>{for(let i=0;i<7;i++)A.sol(x-1.2+i*.4,z,.2,.62,6,.022+i*.0005,{s:1.6,sh:[.95,.72,.52,.36,.23,.13,.05][i]});for(let i=0;i<7;i++)A.B(x-1.4+i*.4,.02,z,.025,.62,.03,3,{s:1,sh:.9-i*.11});for(const b of[-.72,.72]){A.B(x+.05,.78,z+b,1.42,.05,.09,3,{s:1.2});for(let i=0;i<6;i++)A.B(x-1.3+i*.54,0,z+b,.04,.04,.8,3,{s:1})}A.B(x+1.46,.78,z,.05,.76,.09,3,{s:1.2});A.B(x+1.46,0,z,.05,.05,.95,3,{s:1});O(x+.25,z,1.2,.72);O(x,z-.72,1.42,.08);O(x,z+.72,1.42,.08)},
  /* escalier qui monte vers la droite, contre le mur du fond */
@@ -4952,7 +4952,7 @@ async function maman_(S){const f=G.f,g=GU();
 /* ---- le reveil ---- */
 /* le heros couche : son image de dos, tournee d'un quart de tour. Refaite si le personnage change */
 let COU=0,CCH='';function couche(){const k=PF[ge()].k;if(CCH===k)return;CCH=k;const im=new Image();im.onload=()=>{const S=im.width/4,c=document.createElement('canvas'),x=c.getContext('2d');c.width=c.height=S;x.imageSmoothingEnabled=false;x.translate(S/2,S/2);x.rotate(-Math.PI/2);x.drawImage(im,0,3*S,S,S,-S/2,-S/2,S,S);const d=x.getImageData(0,0,S,S).data;let b=0;for(let y=0;y<S;y++)for(let q=0;q<S;q++)if(d[(y*S+q)*4+3]>127)b=y;const h=ASSETS[k],e=h.ext;ASSETS.herocou={lazy:1,ext:e,cy:e*(1-2*(S-b-1)/S),pitch:0,f:1,v:1,k:'h',S,q:1,H:.7,src:c.toDataURL()};needS('herocou')};im.src=SRC[k]}
-const drawEntE=drawEnt;drawEnt=function(k,x,z,d,an,o={}){if(COU&&!CI.on&&WORLD.int==='chambre'&&(k==='hero'||k==='herorun'))return drawEntE('herocou',IX+LITX[0]-.42,IZ+LITX[1]-.05,0,0,{s:.98,up:.42,still:1,sq:1+.02*Math.sin(G.t*1.7)});return drawEntE(k,x,z,d,an,o)};
+const drawEntE=drawEnt;drawEnt=function(k,x,z,d,an,o={}){if(COU&&!CI.on&&WORLD.int==='chambre'&&(k==='hero'||k==='herorun'))return drawEntE('herocou',IX+LITX[0]-.42,IZ+LITX[1]-.05,0,0,{s:.98,up:.36,still:1,sq:1+.02*Math.sin(G.t*1.7)});return drawEntE(k,x,z,d,an,o)};
 document.body.insertAdjacentHTML('beforeend','<button id="sautD" hidden>Passer</button>');document.head.insertAdjacentHTML('beforeend','<style>body.revd #cine{z-index:9}#sautD{position:fixed;right:22px;top:20px;z-index:21;background:rgba(6,14,18,.55);color:#f4efdc;border:1px solid rgba(244,239,220,.45);border-radius:8px;font:inherit;font-size:16px;padding:9px 16px;min-height:44px}#sautD[hidden]{display:none}</style>');
 let REV=null;const sauteD=()=>{if(REV&&!REV.s){REV.s=1;AU.s('ui');REV.go()}};$('#sautD').onclick=e=>{e.stopPropagation();sauteD()};$('#sautD').addEventListener('pointerdown',e=>e.stopPropagation());
 addEventListener('keydown',e=>{if(REV&&e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();sauteD()}},true);
