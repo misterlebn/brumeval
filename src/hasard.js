@@ -2,7 +2,7 @@
  Une permutation des 458 especes ordinaires, tiree d'une graine gardee dans la partie : chaque espece vit encore quelque part, le Carnet reste completable.
  Echanges entre Echo de force proche. Ne bougent pas : legendaires, especes demandees par l'histoire, les missions et les quetes. */
 /* les formes regionales restent a leur place : les parties aleatoires deja commencees ne changent pas */
-const ORDV=ORDER.slice();
+const ORDV=ORDER.filter(s=>!FORMO[s.slice(1)]);
 let ALE_=null;const ALE=s=>ALE_&&ALE_[s]||s,forceA=s=>SP[s].b.reduce((a,b)=>a+b,0);
 const FIXEA=new Set(['p26']);for(const r in STORY)for(const s of STORY[r].steps)if(s.t==='catch')for(const q of s.sp)FIXEA.add(q);for(const m of MIS)for(const k of['c','b'])if(m.g[k])FIXEA.add(m.g[k]);for(const q of QU)for(const s of q.st)if(s.sp)FIXEA.add(s.sp);
 const melA=(L,r)=>{for(let i=L.length-1;i>0;i--){const j=r()*(i+1)|0;[L[i],L[j]]=[L[j],L[i]]}return L};

@@ -1,0 +1,36 @@
+/* ================= V01.02 : les timbres. Le meme Echo, ne ailleurs, d'un son un peu different =================
+ Donnees : dex.js (outils/donnees.py) et timbresdata.js (bake/variantes.py, bake/cuire_v.py). Numeros 94 a 121. */
+Object.assign(AND,ANDT);
+/* meme voix que l'Echo d'origine */
+const criF=AU.cri;AU.cri=function(s,...a){const f=FORMO[String(s).slice(1)];return criF.call(this,f?'p'+f[0]:s,...a)};
+/* les trois d'Outre-Brume : jamais sauvages, seulement par echange. Leurs petits sont ceux de Clairval */
+const TRIN=[['p119','p3','p2'],['p120','p6','p5'],['p121','p9','p8']];for(const[n,,p]of TRIN)PREV[n]=p;
+/* la doyenne suit la collection */
+const NBT=Object.keys(FORMO).length,nbF=()=>Object.keys(FORMO).filter(n=>G.own['p'+n]).length,
+CADF=[['f1',1,{hyper:3},'Un timbre d’ailleurs ! Le même Écho, mais il chante autrement. La doyenne Orélie t’envoie'],['f10',10,{hyper:8,eclat:3},'Dix timbres ! La doyenne Orélie t’envoie'],['f20',20,{bonbon:4,eclat:6},'Vingt timbres ! La doyenne Orélie t’envoie'],['f28',NBT,{master:2,a:40000},'Tous les timbres ! La doyenne Orélie en a perdu sa canne. Elle t’envoie']];
+function bilanF(){const v=G.L.fr||(G.L.fr={});let d=900;for(const[k,q,w,t]of CADF)if(!v[k]&&nbF()>=q){v[k]=1;const g=give(w);setTimeout(()=>toast(`${t} : ${g}.`,5600),d);d+=5800}}
+const catF=onCatch;onCatch=function(c,...a){const r=catF(c,...a);if(FORMO[c.sp.slice(1)])bilanF();return r};
+const evoF=onEvo;onEvo=function(s,...a){const r=evoF(s,...a);if(FORMO[String(s).slice(1)])bilanF();return r};
+/* noms plus longs : les types passent a la ligne au lieu d'etre coupes */
+document.head.insertAdjacentHTML('beforeend','<style>#pA .l1,#pE .l1{flex-wrap:wrap;row-gap:3px}.l1 b{flex:1 1 auto}.l1 .ty,.l1>span,.l1 small{flex:0 0 auto}</style>');
+/* ---- trois voyageurs venus d'au-dela de la brume ---- */
+const ECH=[{r:'marais',t:0,k:'v_danse',f:1,n:'Voyageuse Ilda',d:2.6,L:['Je viens d’Outre-Brume ! Chez moi, Séquoiard porte des cerisiers. Le tien a de vrais chênes ! J’en rêve depuis que j’ai posé mon sac ici.','Mon Séquoiard adore ce marais. Moi, un peu moins. J’ai perdu trois chaussures. Toujours la gauche.','Quand la brume est tombée, on était déjà passés. Depuis, impossible de rentrer. Alors on se fait des amis.']},
+{r:'volcan',t:1,k:'e_feu',n:'Forgeron Ambrosio',d:2.6,L:['Un Magmaréchal en vraie lave ! Dans mon pays, leur flamme est froide. On s’éclaire avec. On ne fait rien cuire avec, j’ai essayé.','Mon Magmaréchal parle avec les vieux fantômes de la forge. Ils se plaignent surtout de la poussière.','Au-delà de la brume, il y a d’autres vallées. Et d’autres gens qui se demandent ce qu’il y a ici.']},
+{r:'gel',t:2,k:'marin',n:'Capitaine Yann',d:2.6,L:['J’ai suivi un orage jusqu’ici, et l’orage, c’était mon Abyssire. Le tien brille en bleu ? Montre ! Montre !','Mon Abyssire marche devant, moi derrière. Sur le bateau aussi, c’est lui le capitaine. Je fais semblant de ne pas le savoir.','Un capitaine à la montagne, oui. J’ai raté un virage. Un grand virage.']}];
+for(const e of ECH){const t=TRIN[e.t];e.nor=t[0];e.orv=t[1]}
+const ouECH=s=>{const e=ECH.find(e=>e.nor===s);return`Échange avec ${e.n}, ${REG[e.r].n}`},posECH=()=>{for(const t of TRIN)SP[t[0]].h=ouECH(t[0])};posECH();
+const poseAleaT=poseAlea;poseAlea=function(g){poseAleaT(g);posECH()};
+/* ---- echanger : meme Echo, meme niveau, memes objets. Seule l'espece change, donc rien a gagner a recommencer ---- */
+function troquer(c,q){const v=c.sp,a=portrait(spk(c),288),r=c.hp/Math.max(1,maxHp(c)),k0='s'+v.slice(1),k1='s'+q.slice(1);c.sp=q;c.mv=c.mv.filter(k=>k!==k0);c.me=[...new Set([...(c.me||[]).filter(k=>k!==k0),...c.mv])];const L=SP[q].m.filter(m=>m[0]<=c.lv).map(m=>m[1]);if(L.includes(k1)&&c.mv.length<4)c.mv.push(k1);for(const k of mkC(q,c.lv).mv)if(c.mv.length<4&&!c.mv.includes(k))c.mv.push(k);for(const k of c.mv)if(!c.me.includes(k))c.me.push(k);
+ c.hp=c.hp<=0?0:Math.max(1,Math.min(maxHp(c),Math.round(maxHp(c)*r)));c.pe='';G.own[q]=G.seen[q]=1;if(FORMO[q.slice(1)])bilanF();save();return[v,a,portrait(spk(c),288)]}
+const echanger=(e,n)=>scene(n,async S=>{e.i=e.i||0;const N=SP[e.nor].n,O=SP[e.orv].n;
+ if(GU().ech===undefined)GU().ech={};if(!GU().ech[e.r]){GU().ech[e.r]=1;await S([e.L[0],`Je te propose un échange : ton ${O} contre un ${N}. Même niveau, même caractère. Et si tu changes d’avis, on refait l’échange dans l’autre sens. Parole d’Accordeu${e.f?'se':'r'} !`])}else await S([e.L[e.i++%e.L.length]]);
+ for(;;){const L=[...G.team,...G.box].filter(c=>(c.sp===e.orv||c.sp===e.nor)&&!G.L.fm.h.includes(c.id));if(!L.length){const p=TRIN[e.t][2];await S([`Tu n’as pas encore de ${O} ? Il vient de ${SP[p].n}, au niveau ${SP[p].evo[0]}. Reviens me voir quand il sera grand !`]);return}
+  const P=L.slice(0,6),v=await choose('Quel Écho veux-tu échanger ?',[...P.map(c=>`${c.sh?'★ ':''}${SP[c.sp].n}${sxT(c)}, niveau ${c.lv} <small style="display:block;opacity:.85;font-weight:400">contre ${SP[c.sp===e.orv?e.nor:e.orv].n}</small>`),'Une autre fois']);if(v>=P.length)return;
+  const c=P[v],q=c.sp===e.orv?e.nor:e.orv,neuf=!G.own[q],[a0,im,im2]=troquer(c,q);await new Promise(r=>sceneE(a0,q,im,im2,{t1:`${SP[a0].n} part avec ${e.n}...`,t2:`Tu as reçu ${SP[q].n} !${neuf?' Nouvelle voix !':''}`,fin:r}));hud();await S([q===e.nor?`Magnifique ! Prends bien soin de mon ${SP[e.orv].n}. Il aime qu’on lui parle le matin.`:`Le voilà de retour ! Ton ${O} n’a pas arrêté de te chercher.`])}});
+/* une place libre pres du village, toujours la meme */
+function placeE(d){const S=WORLD.C.start;for(let k=0;k<700;k++){const a=k*2.4+1,r=6+k*.025,x=S[0]+Math.cos(a)*r,z=S[1]+Math.sin(a)*r*.8;if([[0,0],[1.3,.2],[-1,0],[0,1.2],[0,2.2],[0,-.8]].some(q=>WORLD.blocked(x+q[0],z+q[1],.45))||WORLD.ground(x,z)<.35||WORLD.bordD(x,z)<4||WORLD.slope(x,z)>.35||WORLD.tallM(x,z)>.05||G.npc.some(n=>Math.hypot(n.x-x,n.z-z)<d+1.2)||WORLD.decor.some(q=>/sapin|chene|erable|bouleau|saule|palmier|cerisier|mort|sombre|arbre/.test(q.k)&&Math.abs(q.x-x-.5)<4&&q.z>z-1&&q.z<z+11)||WORLD.ob.some(o=>o.hx>1.5&&Math.abs(o.x-x)<o.hx+1.5&&o.z>z&&o.z<z+7)||(WORLD.portes||[]).some(p=>Math.hypot(p[0]-x,p[1]-z)<3))continue;return[x,z]}return[S[0]+2,S[1]+3]}
+const mkNpcT=mkNpc;mkNpc=function(){mkNpcT();if(WORLD.int)return;const e=ECH.find(e=>e.r===WORLD.id);if(!e)return;const[x,z]=placeE(e.d);needS(e.nor);poseG({k:e.k,n:e.n,x,z,dir:.2,ech:e,fx:n=>echanger(e,n)})};
+const compT=composeL;composeL=function(){compT();if(BT.on||CI.on||WORLD.int||G.mode==='title')return;for(const n of G.npc)if(n.ech&&Math.hypot(n.x-R.cam.tx,n.z-R.cam.tz)<40){const s=SP[n.ech.nor];drawEnt(n.ech.nor,n.x+1.3,n.z+.2,-.2+.2*Math.sin(G.t*.4),0,{s:s.s*.92,sq:1+.014*Math.sin(G.t*2.6)})}};
+/* rumeurs */
+const potT=potins;potins=function(n){const r=potT(n);if(!G.f.starter||rnd()>.10)return r;const L=['Mon cousin des Salines a une Herbelette toute bleue. Il dit que là-bas, c’est la mienne qui est bizarre.','Un même Écho, dans un autre pays, ça ne chante pas pareil. La doyenne appelle ça un timbre.','Trois voyageurs sont coincés de ce côté de la brume. Un au marais, un au canyon, un à la montagne. Ils échangent des Échos, paraît-il !','J’ai vu un hibou voler en plein midi, au-dessus des nuages. Avec un soleil derrière la tête. Je n’avais rien bu.'];return pick(L)};

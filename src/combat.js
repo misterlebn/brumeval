@@ -5,7 +5,7 @@ function cbLot(k,L){Object.assign(CBD,L);CBQ[k]=2}
 const cbNL=n=>((n-1)/25|0)+1;
 function cbCharge(k){if(CBQ[k])return;CBQ[k]=1;const e=document.createElement('script');e.src=`combat/lot${String(k).padStart(2,'0')}.js`;e.onerror=()=>{CBQ[k]=-1};document.head.append(e)}
 /* le reste arrive doucement pendant qu'on joue */
-setInterval(()=>{if(!CBN()||document.hidden||Object.values(CBQ).includes(1))return;for(let k=1;k<=4;k++)if(!CBQ[k]){cbCharge(k);return}},1500);
+setInterval(()=>{if(!CBN()||document.hidden||Object.values(CBQ).includes(1))return;for(let k=1;k<=5;k++)if(!CBQ[k]){cbCharge(k);return}},1500);
 function cbLit(sp,sh,d){const m=/^p(\d+)$/.exec(sp);let n=m?+m[1]:0;if(n===9092)n=92;const M=AND[n];if(!M)return null;const id=n+(d?'b':'')+(sh?'s':'');let L=CBL[id];if(L){if(L.im0&&CBD[n]){L.im0.src='data:image/webp;base64,'+CBD[n][d];L.im0=null}return L}cbCharge(cbNL(n));const q=M[d];L=CBL[id]={id,ok:0,n,w:q[0],h:q[1],c:q[2],seq:q[4],t:q[4].reduce((s,v,i)=>i&1?s+v:s,0),pal:sh?q[5]:0,im:null,F:{},vu:0};
  const im=new Image();im.onload=()=>{L.im=im;L.ok=1};im.onerror=()=>{L.ok=-1};L.im0=im;
  const K=Object.keys(CBL);if(K.length>64){const v=K.filter(k=>k!==id&&CBL[k].ok).sort((a,b)=>CBL[a].vu-CBL[b].vu)[0];if(v)delete CBL[v]}return cbLit(sp,sh,d)}

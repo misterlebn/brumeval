@@ -7,12 +7,13 @@ Jeu d'aventure, d'exploration et de capture en 2,5D sur navigateur (WebGL 2), da
 ## L'histoire
 À Brumeval, chaque Écho est né d'un son. Une nuit, un groupe qui ne parle qu'en chuchotant, la Sourdine, vole la voix des cinq Souverains, et le ciel se fêle. On te retrouve au pied d'une fontaine, un grelot dans la main. Trois jours plus tard, ta mère te réveille : c'est le jour du grand départ.
 
-## Ce qu'on y trouve (V01.01)
-- 93 Échos, 13 types, évolutions par niveau, par éclat ou par lien, talents, objets à tenir, attaques signatures
+## Ce qu'on y trouve (V01.02)
+- 121 Échos (93 espèces et 28 timbres), 13 types, évolutions par niveau, par éclat ou par lien, talents, objets à tenir, attaques signatures
 - 6 contrées : Vallée de Clairval, Bois des Sporées, Côte des Salines, Canyon d'Ambre, Monts de Verre, Toit des Brumes
 - 12 Gardiens et leurs médaillons, une Guilde, une rivale ou un rival, 5 Souverains à apaiser, des grottes à énigmes, une suite après la fin
 - Une cinquantaine de missions, 10 quêtes à choix, 36 pages de carnet à retrouver
 - Trois compagnons de départ. Les deux que tu ne choisis pas se retrouvent très loin, très rarement, et ne se laissent pas faire
+- Des timbres : le même Écho, né dans une autre contrée, avec d'autres couleurs, d'autres types et sa propre attaque. Trois voyageurs d'Outre-Brume échangent les leurs
 - Une Nichée pour les œufs, une maison à aménager, un champ, un atelier, une tour de combats
 - Cycle jour et nuit, météo, montures, films passables, partie aléatoire, six emplacements de sauvegarde
 

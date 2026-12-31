@@ -31,7 +31,7 @@ const tickPV=tickL;tickL=function(dt){tickPV(dt);if(G.mode!=='world'||BT.on||!G.
  const p=PEN(),i=p.e.findIndex(e=>e.d>=e.n);if(i>=0&&libPe()&&!(G.wild||[]).some(w=>w.st==='attaque'||w.st==='chasse'))eclore(i);stepP(dt)};
 /* le petit rejoint l'equipe et la partie est enregistree d'abord ; la scene n'est que de l'image, un clic la passe */
 function eclore(i){const p=PEN(),e=p.e.splice(i,1)[0];if(!e)return;const c=mkC(e.sp,5,e.sh?{sh:1}:{}),nv=!G.own[c.sp];if(e.x&&MV[e.x]&&!c.mv.includes(e.x)){c.me=[...new Set([...(c.me||[]),...c.mv,e.x])];if(c.mv.length>3)c.mv.pop();c.mv.push(e.x)}
- G.own[c.sp]=G.seen[c.sp]=1;p.t++;const eq=G.team.length<6;(eq?G.team:G.box).push(c);save();G.mode='cine';
+ G.own[c.sp]=G.seen[c.sp]=1;p.t++;const eq=G.team.length<6;(eq?G.team:G.box).push(c);if(FORMO[c.sp.slice(1)])bilanF();save();G.mode='cine';
  sceneE(c.sp,c.sp,OEUI,portrait(spk(c),288),{t1:'Oh ? L\'œuf bouge...',t2:`${c.sh?'★ ':''}${SP[c.sp].n} est sorti de l'œuf !${e.x?` Il connaît déjà ${MV[e.x].n} !`:''}${eq?'':' Il t\'attend au village.'}`,fin:()=>{if(G.mode==='cine')G.mode='world';G.lock=.3;if(nv)floatTop(`${SP[c.sp].n}, nouvelle espèce !`,1);hud()}});return c}
 /* ---- confier, reprendre ---- */
 const surPl=()=>!!DEH&&DEH.k==='pension'||!WORLD.int&&WORLD.id==='clairval'&&Math.hypot(G.p.x-PZ().en.x,G.p.z-PZ().en.z)<7;
